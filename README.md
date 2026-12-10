@@ -2,6 +2,16 @@
 
 A Brave or Chrome extension that folds posts on x.com. It runs in the browser. Post text is not sent anywhere.
 
+## Screenshots
+
+The toolbar popup, the options page, and the review log. Counts and log lines in these pictures are examples.
+
+![Calm Feed popup](screenshots/popup.png)
+
+![Calm Feed options](screenshots/options.png)
+
+![Calm Feed review log](screenshots/log.png)
+
 ## Install
 
 Calm Feed is not in the Chrome Web Store. Install it from this folder on a desktop browser. It does not install on the X phone app.
