@@ -45,6 +45,25 @@ p { margin: 0; }
   font-size: 13px;
 }
 
+.update {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--green-soft);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.update a {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.update .ghost {
+  margin-top: 4px;
+}
+
 .repo {
   margin-top: 12px;
 }

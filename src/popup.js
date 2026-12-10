@@ -8,6 +8,53 @@
   const status = document.querySelector("#status");
   const live = document.querySelector("#live");
   const sync = document.querySelector("#sync");
+  const update = document.querySelector("#update");
+
+  function versionParts(value) {
+    const match = String(value || "").match(/^(\d{1,4})\.(\d{1,4})\.(\d{1,4})$/);
+    if (!match) return null;
+    return [Number(match[1]), Number(match[2]), Number(match[3])];
+  }
+
+  function versionNewer(remote, local) {
+    const next = versionParts(remote);
+    const current = versionParts(local);
+    if (!next || !current) return false;
+    for (let i = 0; i < 3; i += 1) {
+      if (next[i] > current[i]) return true;
+      if (next[i] < current[i]) return false;
+    }
+    return false;
+  }
+
+  function showUpdate(stored) {
+    const remote = stored.updateRemoteVersion || "";
+    const local = chrome.runtime.getManifest().version;
+    const dismissed = stored.updateDismissedVersion || "";
+    update.replaceChildren();
+    if (!versionNewer(remote, local) || remote === dismissed) {
+      update.hidden = true;
+      return;
+    }
+    const link = document.createElement("a");
+    link.href = "https://github.com/aecii/Calm-Timeline";
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = "Version " + remote + " is on GitHub.";
+    const later = document.createElement("button");
+    later.type = "button";
+    later.className = "ghost";
+    later.textContent = "Not now";
+    later.addEventListener("click", function () {
+      chrome.storage.local.set({ updateDismissedVersion: remote });
+    });
+    update.append(
+      link,
+      document.createTextNode(" Replace this folder or run git pull, then Reload the extension."),
+      later
+    );
+    update.hidden = false;
+  }
 
   function onX(url) {
     return /^https:\/\/(x\.com|twitter\.com|mobile\.twitter\.com)\//.test(url || "");
@@ -71,11 +118,15 @@
   }
 
   async function refresh() {
-    const stored = await chrome.storage.local.get(CALM_DEFAULTS);
+    const stored = await chrome.storage.local.get(Object.assign({
+      updateRemoteVersion: "",
+      updateDismissedVersion: "",
+    }, CALM_DEFAULTS));
     const session = await chrome.storage.session.get({ sessionHidden: 0 }).catch(function () {
       return { sessionHidden: 0 };
     });
     render(stored, session);
+    showUpdate(stored);
     askTab();
   }
 
@@ -116,5 +167,6 @@
   });
 
   chrome.storage.onChanged.addListener(refresh);
+  chrome.runtime.sendMessage({ type: "check-update" }).catch(function () {});
   refresh();
 })();

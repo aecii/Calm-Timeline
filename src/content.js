@@ -386,7 +386,7 @@
       hiddenTotal = Number(changes.hiddenTotal.newValue) || 0;
     }
     const keys = Object.keys(changes).filter(function (key) {
-      return key !== "hiddenTotal" && key !== "discardLog";
+      return key !== "hiddenTotal" && key !== "discardLog" && key !== "updateCheckedAt" && key !== "updateRemoteVersion" && key !== "updateDismissedVersion";
     });
     if (!keys.length) return;
     settingsEpoch = String(Number(settingsEpoch) + 1);

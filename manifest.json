@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Calm Timeline",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Tired of the drama and the idiotic tumult on X? So am I. This extension is designed to filter out the noise, so you may give your attention to creative, civil people, rather than the dramatic meltdowns of the common rabble.",
-  "permissions": ["storage", "activeTab"],
+  "permissions": ["storage", "activeTab", "alarms"],
+  "host_permissions": ["https://raw.githubusercontent.com/aecii/Calm-Timeline/*"],
   "background": {
     "service_worker": "src/background.js"
   },

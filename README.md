@@ -2,7 +2,7 @@
 
 Tired of the drama and the idiotic tumult on X? So am I. This extension is designed to filter out the noise, so you may give your attention to creative, civil people, rather than the dramatic meltdowns of the common rabble.
 
-It runs in Brave or Chrome. Post text is not sent anywhere.
+It runs in Brave or Chrome. Post text is not sent anywhere. About twice a day it asks GitHub for the version number in this repository. When a newer number is published, the popup says so. It does not download or install the update.
 
 ## Screenshots
 
@@ -27,7 +27,7 @@ Calm Timeline is not in the Chrome Web Store. Install it from this folder on a d
 7. Open [x.com](https://x.com) and refresh the page.
 8. While logged in to X, click the Calm Timeline icon and choose Sync muted words. Pin the icon from the extensions menu if you do not see it.
 
-To update, replace the files in that same folder, or run `git pull` if you cloned it. On the extensions page, click Reload on the Calm Timeline card, then refresh x.com. Your muted words, options, and review log stay in the browser.
+Brave and Chrome do not auto-update an unpacked extension. When a newer version is on GitHub, the popup links to it. Replace the files in that same folder, or run `git pull` if you cloned it. On the extensions page, click Reload on the Calm Timeline card, then refresh x.com. Your muted words, options, and review log stay in the browser. Choose Not now to hide the notice until a later version.
 
 Folded posts are removed from the timeline. Counts stay in this popup and on the toolbar icon. Review log lists what was folded.
 

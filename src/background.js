@@ -1,5 +1,57 @@
 importScripts("defaults.js");
 
+const UPDATE_URL = "https://raw.githubusercontent.com/aecii/Calm-Timeline/main/manifest.json";
+const UPDATE_INTERVAL_MS = 12 * 60 * 60 * 1000;
+
+function versionParts(value) {
+  const match = String(value || "").match(/^(\d{1,4})\.(\d{1,4})\.(\d{1,4})$/);
+  if (!match) return null;
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+function versionNewer(remote, local) {
+  const next = versionParts(remote);
+  const current = versionParts(local);
+  if (!next || !current) return false;
+  for (let i = 0; i < 3; i += 1) {
+    if (next[i] > current[i]) return true;
+    if (next[i] < current[i]) return false;
+  }
+  return false;
+}
+
+function checkForUpdate(force) {
+  return chrome.storage.local.get({
+    updateCheckedAt: 0,
+    updateRemoteVersion: "",
+  }).then(function (stored) {
+    const now = Date.now();
+    if (!force && stored.updateCheckedAt && now - stored.updateCheckedAt < UPDATE_INTERVAL_MS) {
+      return stored;
+    }
+    return fetch(UPDATE_URL, { cache: "no-store" }).then(function (response) {
+      if (!response.ok) throw new Error("status");
+      return response.json();
+    }).then(function (remote) {
+      const remoteVersion = remote && typeof remote.version === "string" ? remote.version : "";
+      const available = versionNewer(remoteVersion, chrome.runtime.getManifest().version);
+      const next = {
+        updateCheckedAt: now,
+        updateRemoteVersion: available ? remoteVersion : "",
+      };
+      return chrome.storage.local.set(next).then(function () {
+        return Object.assign({}, stored, next);
+      });
+    }).catch(function () {
+      return chrome.storage.local.set({
+        updateCheckedAt: now - UPDATE_INTERVAL_MS + 60 * 60 * 1000,
+      }).then(function () {
+        return stored;
+      });
+    });
+  });
+}
+
 chrome.runtime.onInstalled.addListener(async function () {
   const stored = await chrome.storage.local.get(null);
   const missing = {};
@@ -7,7 +59,16 @@ chrome.runtime.onInstalled.addListener(async function () {
     if (!Object.prototype.hasOwnProperty.call(stored, key)) missing[key] = CALM_DEFAULTS[key];
   }
   if (Object.keys(missing).length) await chrome.storage.local.set(missing);
+  chrome.alarms.create("calm-update", { periodInMinutes: 720 });
+  checkForUpdate(true);
 });
+
+chrome.alarms.onAlarm.addListener(function (alarm) {
+  if (alarm && alarm.name === "calm-update") checkForUpdate(true);
+});
+
+chrome.alarms.create("calm-update", { periodInMinutes: 720 });
+checkForUpdate(false);
 
 const LOG_LIMIT = 200;
 let writeChain = Promise.resolve();
@@ -49,6 +110,12 @@ function saveDiscarded(entries) {
 }
 
 chrome.runtime.onMessage.addListener(function (message, _sender, sendResponse) {
+  if (message && message.type === "check-update") {
+    checkForUpdate(false).then(function () {
+      sendResponse({ ok: true });
+    });
+    return true;
+  }
   if (!message || message.type !== "stats-add") return;
   const hidden = Math.max(0, Number(message.hidden) || 0);
   const logged = saveDiscarded(message.entries);
