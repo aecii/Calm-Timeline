@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Calm Timeline",
   "version": "1.7.0",
-  "description": "Folds X posts that match your muted words, buzzwords, a hostile political tone, religious quotes, culture-war phrases, or commission posts. Runs only in your browser.",
+  "description": "Tired of the drama and the vulgar tumult on X? So am I. This extension is designed to filter out the noise, so you may give your attention to creative, civil people, rather than the dramatic meltdowns of the common rabble.",
   "permissions": ["storage", "activeTab"],
   "background": {
     "service_worker": "src/background.js"

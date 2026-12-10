@@ -36,13 +36,23 @@ p { margin: 0; }
 }
 
 .popup {
-  width: 320px;
+  width: 360px;
 }
 
 .lede {
   margin-top: 4px;
   color: var(--muted);
   font-size: 13px;
+}
+
+.repo {
+  margin-top: 12px;
+}
+
+.repo a {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 600;
 }
 
 .row {
