@@ -1,15 +1,21 @@
 # Calm Feed
 
-A Brave extension that folds posts on x.com. It runs in the browser. Post text is not sent anywhere.
+A Brave or Chrome extension that folds posts on x.com. It runs in the browser. Post text is not sent anywhere.
 
-## Load it
+## Install
 
-1. Open `brave://extensions`.
-2. Turn on Developer mode.
-3. Choose Load unpacked.
-4. Select this folder: `C:\Users\aecii\CalmFeed`.
-5. Open [x.com](https://x.com) and refresh the page.
-6. Click the Calm Feed icon and choose Sync muted words.
+Calm Feed is not in the Chrome Web Store. Install it from this folder on a desktop browser. It does not install on the X phone app.
+
+1. Download [Calm-Feed-main.zip](https://github.com/aecii/Calm-Feed/archive/refs/heads/main.zip), or clone `https://github.com/aecii/Calm-Feed`.
+2. Unzip it to a folder you will keep. If that folder is deleted or moved, the extension stops working.
+3. Open `brave://extensions` in Brave, or `chrome://extensions` in Chrome.
+4. Turn on Developer mode.
+5. Choose Load unpacked.
+6. Select the unzipped folder that contains `manifest.json`. From the zip, that folder is named `Calm-Feed-main`.
+7. Open [x.com](https://x.com) and refresh the page.
+8. While logged in to X, click the Calm Feed icon and choose Sync muted words. Pin the icon from the extensions menu if you do not see it.
+
+To update, replace the files in that same folder, or run `git pull` if you cloned it. On the extensions page, click Reload on the Calm Feed card, then refresh x.com. Your muted words, options, and review log stay in the browser.
 
 Folded posts are removed from the timeline. Counts stay in this popup and on the toolbar icon. Review log lists what was folded.
 
