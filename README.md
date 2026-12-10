@@ -1,4 +1,4 @@
-# Calm Feed
+# Calm Timeline
 
 A Brave or Chrome extension that folds posts on x.com. It runs in the browser. Post text is not sent anywhere.
 
@@ -6,26 +6,26 @@ A Brave or Chrome extension that folds posts on x.com. It runs in the browser. P
 
 The toolbar popup, the options page, and the review log. Counts and log lines in these pictures are examples.
 
-![Calm Feed popup](screenshots/popup.png)
+![Calm Timeline popup](screenshots/popup.png)
 
-![Calm Feed options](screenshots/options.png)
+![Calm Timeline options](screenshots/options.png)
 
-![Calm Feed review log](screenshots/log.png)
+![Calm Timeline review log](screenshots/log.png)
 
 ## Install
 
-Calm Feed is not in the Chrome Web Store. Install it from this folder on a desktop browser. It does not install on the X phone app.
+Calm Timeline is not in the Chrome Web Store. Install it from this folder on a desktop browser. It does not install on the X phone app.
 
-1. Download [Calm-Feed-main.zip](https://github.com/aecii/Calm-Feed/archive/refs/heads/main.zip), or clone `https://github.com/aecii/Calm-Feed`.
+1. Download [Calm-Timeline-main.zip](https://github.com/aecii/Calm-Timeline/archive/refs/heads/main.zip), or clone `https://github.com/aecii/Calm-Timeline`.
 2. Unzip it to a folder you will keep. If that folder is deleted or moved, the extension stops working.
 3. Open `brave://extensions` in Brave, or `chrome://extensions` in Chrome.
 4. Turn on Developer mode.
 5. Choose Load unpacked.
-6. Select the unzipped folder that contains `manifest.json`. From the zip, that folder is named `Calm-Feed-main`.
+6. Select the unzipped folder that contains `manifest.json`. From the zip, that folder is named `Calm-Timeline-main`.
 7. Open [x.com](https://x.com) and refresh the page.
-8. While logged in to X, click the Calm Feed icon and choose Sync muted words. Pin the icon from the extensions menu if you do not see it.
+8. While logged in to X, click the Calm Timeline icon and choose Sync muted words. Pin the icon from the extensions menu if you do not see it.
 
-To update, replace the files in that same folder, or run `git pull` if you cloned it. On the extensions page, click Reload on the Calm Feed card, then refresh x.com. Your muted words, options, and review log stay in the browser.
+To update, replace the files in that same folder, or run `git pull` if you cloned it. On the extensions page, click Reload on the Calm Timeline card, then refresh x.com. Your muted words, options, and review log stay in the browser.
 
 Folded posts are removed from the timeline. Counts stay in this popup and on the toolbar icon. Review log lists what was folded.
 
@@ -41,7 +41,7 @@ Folded posts are removed from the timeline. Counts stay in this popup and on the
 - YCH, open commissions, raffles, adoptables, art trades, and giveaways. A line such as "commissions open," "YCH," or "raffle" folds on its own. Ordinary wording such as "out of commission" or "the European Commission" stays. The box is on until you turn it off.
 - Promoted posts, if that box is on.
 
-The popup says whether Calm Feed is running on the open tab, how many posts are in view, and how many are folded. The total stays after Brave restarts. The badge on the icon is the count for this session. Nothing from Calm Feed is drawn on the timeline.
+The popup says whether Calm Timeline is running on the open tab, how many posts are in view, and how many are folded. The total stays after Brave restarts. The badge on the icon is the count for this session. Nothing from Calm Timeline is drawn on the timeline.
 
 Review log, in the popup, lists discarded posts. Each entry links to the post on X. The log keeps the latest 200.
 
@@ -57,7 +57,7 @@ Accounts listed under "Accounts to leave alone" skip the bait, religious, cultur
 
 X has no public API for muted keywords. While you are logged in, Sync reads the same muted-word list the x.com page loads for your account. If X refuses the request, open Settings → Privacy and safety → Mute and block → Muted words, then sync again. The list is stored only in the extension's local storage.
 
-X already hides many muted posts on Home. Calm Feed also checks the post text that still gets rendered, including quotes, search, profiles, and replies.
+X already hides many muted posts on Home. Calm Timeline also checks the post text that still gets rendered, including quotes, search, profiles, and replies.
 
 ## Limits
 

@@ -17,29 +17,29 @@
     try {
       const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
       if (!tab || !tab.id || (tab.url && !onX(tab.url))) {
-        live.textContent = "Open x.com, then click this icon again. It will say whether Calm Feed is running.";
+        live.textContent = "Open x.com, then click this icon again. It will say whether Calm Timeline is running.";
         return;
       }
       const report = await chrome.tabs.sendMessage(tab.id, { type: "status" });
       if (!report || !report.ok) {
-        live.textContent = "This tab has not loaded Calm Feed. On brave://extensions click Reload, then refresh x.com.";
+        live.textContent = "This tab has not loaded Calm Timeline. On brave://extensions click Reload, then refresh x.com.";
         return;
       }
       if (!report.enabled) {
-        live.textContent = "Calm Feed is off.";
+        live.textContent = "Calm Timeline is off.";
         return;
       }
       if (!report.filtering) {
-        live.textContent = "Calm Feed is on. This page is skipped.";
+        live.textContent = "Calm Timeline is on. This page is skipped.";
         return;
       }
       if (!report.seen) {
-        live.textContent = "Calm Feed is on. No posts are in view yet. Scroll the home timeline.";
+        live.textContent = "Calm Timeline is on. No posts are in view yet. Scroll the home timeline.";
         return;
       }
-      live.textContent = "Calm Feed is on. " + report.seen + " posts in view, " + report.hiddenOnPage + " folded on this page.";
+      live.textContent = "Calm Timeline is on. " + report.seen + " posts in view, " + report.hiddenOnPage + " folded on this page.";
     } catch (err) {
-      live.textContent = "This tab has not loaded Calm Feed. On brave://extensions click Reload, then refresh x.com.";
+      live.textContent = "This tab has not loaded Calm Timeline. On brave://extensions click Reload, then refresh x.com.";
     }
   }
 

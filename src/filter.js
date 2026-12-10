@@ -7,7 +7,7 @@
       root.CalmLexicons = require("./lexicons.js");
       return root.CalmLexicons;
     }
-    throw new Error("Calm Feed word lists did not load");
+    throw new Error("Calm Timeline word lists did not load");
   }
 
   function escapeRegExp(value) {

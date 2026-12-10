@@ -92,7 +92,7 @@
     }
     const data = await response.json();
     const words = extractKeywords(data);
-    if (!words) throw new Error("X returned a muted-word list Calm Feed does not recognize");
+    if (!words) throw new Error("X returned a muted-word list Calm Timeline does not recognize");
     return words;
   }
 
