@@ -17,6 +17,7 @@
       <label class="check"><input id="enabled" type="checkbox"> Filtering on</label>
       <label class="check"><input id="useMutedWords" type="checkbox"> Your X muted words</label>
       <label class="check"><input id="useCustomWords" type="checkbox"> Extra words and phrases below</label>
+      <label class="check"><input id="useEthnicSlurs" type="checkbox"> Ethnic slurs</label>
       <label class="check"><input id="useBait" type="checkbox"> Buzzwords and engagement bait</label>
       <label class="check"><input id="usePoliticalTone" type="checkbox"> Political posts that also sound hostile</label>
       <label class="check"><input id="useReligious" type="checkbox"> Religious overtones, including Bible quotes</label>
@@ -32,7 +33,7 @@
       <label class="check"><input id="useAntiAi" type="checkbox"> Anti-AI sentiment</label>
       <label class="check"><input id="useHostility" type="checkbox"> Hostile posts even when they are not political</label>
       <label class="check"><input id="hidePromoted" type="checkbox"> Promoted posts</label>
-      <p class="hint">A political word on its own stays visible. It folds when the same post is also insulting, or when it hits a muted word. Anti-AI slogans such as “AI slop” fold on their own. A plain mention of AI stays unless the post is also hostile. A Bible citation such as John 3:16, a scripture quote, or a line such as “God bless” or “as a Christian” folds on its own. One ordinary word such as “church” or “prayer” stays unless the post has another. A culture-war line such as “cancel culture,” “check your privilege,” or “go woke go broke” folds on its own. A single word such as “woke” stays unless the post is also hostile. A YCH, a line such as “commissions open,” a raffle, an adoptable, or a giveaway folds on its own. Ordinary wording such as “out of commission” stays. The smaller boxes apply when the box above them is on. Tone matching is an English word list, so it misses sarcasm and other languages. Muted words work in any language.</p>
+      <p class="hint">A political word on its own stays visible. It folds when the same post is also insulting, or when it hits a muted word. An ethnic slur folds the post on its own. Anti-AI slogans such as “AI slop” fold on their own. A plain mention of AI stays unless the post is also hostile. A Bible citation such as John 3:16, a scripture quote, or a line such as “God bless” or “as a Christian” folds on its own. One ordinary word such as “church” or “prayer” stays unless the post has another. A culture-war line such as “cancel culture,” “check your privilege,” or “go woke go broke” folds on its own. A single word such as “woke” stays unless the post is also hostile. A YCH, a line such as “commissions open,” a raffle, an adoptable, or a giveaway folds on its own. Ordinary wording such as “out of commission” stays. The smaller boxes apply when the box above them is on. Tone matching is an English word list, so it misses sarcasm and other languages. Muted words work in any language.</p>
     </section>
 
     <section>
@@ -42,7 +43,7 @@
         <label class="choice"><input type="radio" name="sensitivity" value="balanced"> Balanced</label>
         <label class="choice"><input type="radio" name="sensitivity" value="strict"> Strict</label>
       </div>
-      <p class="hint">Lenient waits for several signals. An anti-AI slogan still folds on Lenient. A Bible citation does too. A culture-war phrase does too. A YCH, commission, or raffle line does too. Balanced folds one clear bait phrase, politics mixed with an insult, an AI mention mixed with an insult, or two ordinary religious words. Strict folds milder combinations, including a single word such as “church” or “bible.”</p>
+      <p class="hint">Lenient waits for several signals. An ethnic slur still folds on Lenient. An anti-AI slogan still folds on Lenient. A Bible citation does too. A culture-war phrase does too. A YCH, commission, or raffle line does too. Balanced folds one clear bait phrase, politics mixed with an insult, an AI mention mixed with an insult, or two ordinary religious words. Strict folds milder combinations, including a single word such as “church” or “bible.”</p>
     </section>
 
     <section>
@@ -53,13 +54,13 @@
 
     <section>
       <h2>Built-in phrases to leave alone</h2>
-      <p class="hint">One phrase per line. Type a built-in line such as maga, god bless, or John 3:16. That line no longer folds. Muted words and extra words still do.</p>
+      <p class="hint">One phrase per line. Type a built-in line such as maga, god bless, or John 3:16. That line no longer folds. Muted words, extra words, and ethnic slurs still do.</p>
       <textarea id="skipPhrases" spellcheck="false"></textarea>
     </section>
 
     <section>
       <h2>Accounts to leave alone</h2>
-      <p class="hint">One handle per line. Bait, anti-AI, religious, culture-war, commission, and tone rules skip these accounts. Muted words and extra words still apply.</p>
+      <p class="hint">One handle per line. Bait, anti-AI, religious, culture-war, commission, and tone rules skip these accounts. Muted words, extra words, and ethnic slurs still apply.</p>
       <textarea id="allowHandles" spellcheck="false"></textarea>
     </section>
 

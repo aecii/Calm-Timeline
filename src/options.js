@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  const fields = ["enabled", "useMutedWords", "useCustomWords", "useBait", "usePoliticalTone", "useReligious", "useReligiousQuotes", "useReligiousWords", "useCultureWar", "useCultureSlogans", "useCultureGender", "useCultureRace", "useCultureAbortion", "useCultureConflict", "useCommissions", "useAntiAi", "useHostility", "hidePromoted"];
+  const fields = ["enabled", "useMutedWords", "useCustomWords", "useEthnicSlurs", "useBait", "usePoliticalTone", "useReligious", "useReligiousQuotes", "useReligiousWords", "useCultureWar", "useCultureSlogans", "useCultureGender", "useCultureRace", "useCultureAbortion", "useCultureConflict", "useCommissions", "useAntiAi", "useHostility", "hidePromoted"];
   const saved = document.querySelector("#saved");
 
   function formSettings() {
@@ -10,6 +10,7 @@
       enabled: document.querySelector("#enabled").checked,
       useMutedWords: document.querySelector("#useMutedWords").checked,
       useCustomWords: document.querySelector("#useCustomWords").checked,
+      useEthnicSlurs: document.querySelector("#useEthnicSlurs").checked,
       useBait: document.querySelector("#useBait").checked,
       usePoliticalTone: document.querySelector("#usePoliticalTone").checked,
       useReligious: document.querySelector("#useReligious").checked,
@@ -52,6 +53,7 @@
         .concat(result.groups.religious)
         .concat(result.groups.culture)
         .concat(result.groups.commissions)
+        .concat(result.groups.slurs)
         .concat(result.groups.bait);
       if (!noted.length) return "Would stay visible.";
       return "Would stay visible.\nNoticed: " + noted.join(", ");
@@ -59,6 +61,7 @@
     const lines = ["Would fold · " + result.detail];
     if (result.groups.muted.length) lines.push("Muted: " + result.groups.muted.join(", "));
     if (result.groups.custom.length) lines.push("Your words: " + result.groups.custom.join(", "));
+    if (result.groups.slurs.length) lines.push("Ethnic slurs: " + result.groups.slurs.join(", "));
     if (result.groups.antiAi.length) lines.push("Anti-AI: " + result.groups.antiAi.join(", "));
     if (result.groups.religious.length) lines.push("Religious: " + result.groups.religious.join(", "));
     if (result.groups.culture.length) lines.push("Culture war: " + result.groups.culture.join(", "));

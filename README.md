@@ -35,6 +35,7 @@ Folded posts are removed from the timeline. Counts stay in this popup and on the
 
 - Words from your X muted-words list, after a sync.
 - Extra words you add in Options.
+- English ethnic slurs. One slur folds the post at every sensitivity. An account you leave alone still loses that post.
 - English buzzword and engagement-bait phrases.
 - English posts that are both political and hostile.
 - English anti-AI sentiment. A slogan such as "AI slop" folds on its own. A plain mention of AI stays unless the post is also hostile.
@@ -47,13 +48,13 @@ The popup says whether Calm Timeline is running on the open tab, how many posts 
 
 Review log, in the popup, lists discarded posts. Each entry links to the post on X. The log keeps the latest 200.
 
-A political word by itself stays. Hostility that is not political stays unless you turn that option on. A Bible citation or a line such as "God bless" folds at every sensitivity. A culture-war phrase does too. A YCH, commission, or raffle line does too. On Lenient, ordinary religious words need three in one post. Balanced folds two. Strict folds one. Lenient, Balanced, and Strict change how many signals are required.
+A political word by itself stays. Hostility that is not political stays unless you turn that option on. An ethnic slur folds at every sensitivity. A Bible citation or a line such as "God bless" folds at every sensitivity. A culture-war phrase does too. A YCH, commission, or raffle line does too. On Lenient, ordinary religious words need three in one post. Balanced folds two. Strict folds one. Lenient, Balanced, and Strict change how many signals are required.
 
 Turning the main religious box or the main culture-war box off turns that whole set off, even if a smaller box stays on.
 
-"Built-in phrases to leave alone" drops an exact built-in line, such as maga, god bless, or John 3:16. Muted words and extra words still fold.
+"Built-in phrases to leave alone" drops an exact built-in line, such as maga, god bless, or John 3:16. Muted words, extra words, and ethnic slurs still fold.
 
-Accounts listed under "Accounts to leave alone" skip the bait, religious, culture-war, commission, and tone rules. Muted words and extra words still apply to them.
+Accounts listed under "Accounts to leave alone" skip the bait, religious, culture-war, commission, and tone rules. Muted words, extra words, and ethnic slurs still apply to them.
 
 ## Muted words
 

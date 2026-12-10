@@ -198,6 +198,7 @@
       cultureRace: compile(lists.cultureRace || []),
       cultureAbortion: compile(lists.cultureAbortion || []),
       cultureConflict: compile(lists.cultureConflict || []),
+      ethnicSlurs: compile(lists.ethnicSlurs || []),
       commissionStrong: compile(lists.commissionStrong || []),
       baitEmoji: lists.baitEmoji,
     };
@@ -254,7 +255,7 @@
     const level = sensitivityOf(cfg.sensitivity);
     const original = String(text || "");
     const normalized = normalizeText(original);
-    const groups = { muted: [], custom: [], bait: [], political: [], hostile: [], antiAi: [], religious: [], culture: [], commissions: [] };
+    const groups = { muted: [], custom: [], bait: [], political: [], hostile: [], antiAi: [], religious: [], culture: [], commissions: [], slurs: [] };
 
     if (!normalized) {
       return { hide: false, reason: "", detail: "", groups: groups };
@@ -267,6 +268,9 @@
     }
     if (cfg.useCustomWords !== false) {
       groups.custom = findMatches(compileCached(wordsFrom(cfg.customWords)), normalized);
+    }
+    if (cfg.useEthnicSlurs !== false) {
+      groups.slurs = findMatches(lists.ethnicSlurs, normalized);
     }
 
     const baitPhrases = dropSkipped(findMatches(lists.baitStrong, normalized), skipped);
@@ -344,6 +348,9 @@
     } else if (groups.custom.length) {
       reason = "custom";
       detail = "Your word: " + groups.custom[0];
+    } else if (groups.slurs.length) {
+      reason = "ethnic-slur";
+      detail = "Ethnic slur: " + groups.slurs[0];
     } else if (!cfg.skipSoft) {
       const baitRule = BAIT_RULES[level];
       const baitHit = baitPhrases.length >= baitRule.phrases || baitScore >= baitRule.score;

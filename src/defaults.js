@@ -3,6 +3,7 @@ globalThis.CALM_DEFAULTS = {
   sensitivity: "balanced",
   useMutedWords: true,
   useCustomWords: true,
+  useEthnicSlurs: true,
   useBait: true,
   usePoliticalTone: true,
   useReligious: true,

@@ -253,3 +253,32 @@ test("a built-in phrase can be left alone", function () {
   assert.equal(decide("AI slop is everywhere.", { skipPhrases: "ai slop" }).hide, false);
   assert.equal(decide("You won't believe what the park looked like.", { skipPhrases: "you won't believe" }).hide, false);
 });
+
+test("an ethnic slur folds at every sensitivity", function () {
+  assert.equal(decide("What a kike.").detail, "Ethnic slur: kike");
+  assert.equal(decide("What a kike.", { sensitivity: "lenient" }).reason, "ethnic-slur");
+  assert.equal(decide("What a kike.", { sensitivity: "strict" }).reason, "ethnic-slur");
+  assert.equal(decide("He said sand nigger.").detail, "Ethnic slur: sand nigger");
+  assert.equal(decide("Check this #Wetback").reason, "ethnic-slur");
+  assert.equal(decide("towel  head again").reason, "ethnic-slur");
+});
+
+test("a longer ordinary word that only contains a slur stays", function () {
+  assert.equal(decide("Japan is on the itinerary.").hide, false);
+  assert.equal(decide("A Japanese maple in the yard.").hide, false);
+  assert.equal(decide("A raccoon crossed the road.").hide, false);
+  assert.equal(decide("The cocoon hatched.").hide, false);
+  assert.equal(decide("Spicy noodles tonight.").hide, false);
+  assert.equal(decide("That was niggardly of them.").hide, false);
+  assert.equal(decide("He gave a snigger.").hide, false);
+  assert.equal(decide("I bought crackers.").hide, false);
+  assert.equal(decide("Gypsy jazz on the radio.").hide, false);
+  assert.equal(decide("She is Jewish.").hide, false);
+});
+
+test("ethnic slurs still fold when an account or phrase is left alone", function () {
+  assert.equal(decide("What a kike.", { useEthnicSlurs: false }).hide, false);
+  assert.equal(decide("What a kike.", { skipSoft: true }).reason, "ethnic-slur");
+  assert.equal(decide("What a kike.", { skipPhrases: "kike" }).reason, "ethnic-slur");
+  assert.equal(decide("kike spoiler", { mutedWords: ["spoiler"] }).reason, "muted");
+});
