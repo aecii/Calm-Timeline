@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Calm Feed log</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Discarded posts</h1>
+    <p class="lede">Each link opens the post on X so you can check whether you wanted it.</p>
+    <div class="savebar">
+      <button id="clear" type="button">Clear log</button>
+      <span class="status" id="count"></span>
+    </div>
+    <p class="hint" id="empty">Nothing has been discarded yet.</p>
+    <ul class="log-list" id="list"></ul>
+  </main>
+  <script src="log.js"></script>
+</body>
+</html>

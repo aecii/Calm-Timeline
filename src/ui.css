@@ -1,0 +1,204 @@
+:root {
+  color-scheme: light;
+  --ink: #1c1915;
+  --muted: #5e584f;
+  --line: #e4dccd;
+  --paper: #f7f3eb;
+  --card: #fffdf8;
+  --green: #1f6b4a;
+  --green-soft: #e5f2eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.45 "Segoe UI", sans-serif;
+}
+
+button, input, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+p { margin: 0; }
+
+.wrap {
+  padding: 16px;
+}
+
+.popup {
+  width: 320px;
+}
+
+.lede {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.stat {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.stat strong {
+  display: block;
+  font-size: 20px;
+}
+
+.stat span, .hint, .status {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status {
+  min-height: 16px;
+  margin-top: 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+button {
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--card);
+  padding: 7px 12px;
+  cursor: pointer;
+}
+
+button.primary {
+  background: var(--green);
+  border-color: var(--green);
+  color: white;
+}
+
+button.ghost {
+  border-color: transparent;
+  background: transparent;
+  padding-left: 0;
+  color: var(--green);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+section {
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+section h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+label.check, label.choice {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 8px 0;
+}
+
+label.check.sub {
+  margin-left: 26px;
+}
+
+label.check input, label.choice input {
+  margin-top: 3px;
+}
+
+.hint { margin-top: 8px; }
+
+textarea {
+  width: 100%;
+  min-height: 120px;
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  resize: vertical;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+#result {
+  margin-top: 10px;
+  white-space: pre-wrap;
+}
+
+.savebar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.log-list {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+
+.log-list li {
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.log-list a {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.log-meta {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.log-text {
+  margin-top: 8px;
+}

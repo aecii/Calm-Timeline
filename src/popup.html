@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Calm Feed</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <div class="wrap popup">
+    <h1>Calm Feed</h1>
+    <p class="lede">Folds posts on X. The decision stays in this browser.</p>
+    <p class="status" id="live">Checking this tab…</p>
+    <label class="row check">
+      <span>Filtering</span>
+      <input id="enabled" type="checkbox">
+    </label>
+    <div class="stat">
+      <strong id="count">0</strong>
+      <span>posts thrown away</span>
+      <span id="session">0 this session</span>
+    </div>
+    <p class="status" id="muted">Muted words not synced yet.</p>
+    <div class="actions">
+      <button id="sync" class="primary" type="button">Sync muted words</button>
+      <button id="log" class="ghost" type="button">Review log</button>
+      <button id="options" class="ghost" type="button">Options</button>
+    </div>
+    <p class="status" id="status"></p>
+  </div>
+  <script src="defaults.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
