@@ -1,6 +1,6 @@
 # Calm Timeline
 
-Tired of the drama and the vulgar tumult on X? So am I. This extension is designed to filter out the noise, so you may give your attention to creative, civil people, rather than the dramatic meltdowns of the common rabble.
+Tired of the drama and the idiotic tumult on X? So am I. This extension is designed to filter out the noise, so you may give your attention to creative, civil people, rather than the dramatic meltdowns of the common rabble.
 
 It runs in Brave or Chrome. Post text is not sent anywhere.
 
